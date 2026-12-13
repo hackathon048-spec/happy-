@@ -1,103 +1,116 @@
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Crown, Sparkles } from 'lucide-react';
 import SparklesBackground from '@/components/SparklesBackground';
 import ConfettiEffect from '@/components/ConfettiEffect';
 import PhotoSlideshow from '@/components/PhotoSlideshow';
 import MusicPlayer from '@/components/MusicPlayer';
+import GiftEnvelope from '@/components/GiftEnvelope';
+import ParchmentCard from '@/components/ParchmentCard';
 import WishForm from '@/components/WishForm';
 import PhotoGallery from '@/components/PhotoGallery';
 
 const Index = () => {
-  return (
-    <main className="relative min-h-screen overflow-hidden">
-      {/* SEO */}
-      <h1 className="sr-only">Gift Granted - A Magical Birthday Wish</h1>
+  const [isOpened, setIsOpened] = useState(false);
 
-      {/* Background Layers */}
+  return (
+    <main className="relative min-h-screen overflow-x-hidden">
+      {/* SEO */}
+      <h1 className="sr-only">Happy Birthday Bestie - Your Gift Is Granted</h1>
+
+      {/* Twilight Lavender & Lanterns Background */}
       <PhotoSlideshow />
       <SparklesBackground />
-      <ConfettiEffect />
+      {isOpened && <ConfettiEffect />}
 
-      {/* Music Control */}
+      {/* Dark Frosted Music Player */}
       <MusicPlayer />
 
       {/* Main Content */}
-      <div className="relative z-20 min-h-screen flex flex-col items-center justify-center px-6 py-12">
-        {/* Content Card with better visibility */}
-        <div className="max-w-2xl mx-auto text-center glass-magical rounded-3xl p-8 md:p-12 shadow-magical">
-          {/* Heading */}
-          <motion.h2
-            className="font-script text-5xl md:text-7xl lg:text-8xl text-primary animate-heartbeat mb-8 drop-shadow-lg"
-            initial={{ opacity: 0, y: -30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-            style={{ textShadow: '0 2px 10px hsla(340, 65%, 70%, 0.3)' }}
-          >
-            Your Gift Is Granted ✨
-          </motion.h2>
+      <div className="relative z-20 min-h-screen px-4 sm:px-6 py-12 sm:py-16">
+        <AnimatePresence mode="wait">
+          {!isOpened ? (
+            <GiftEnvelope key="envelope" onOpen={() => setIsOpened(true)} />
+          ) : (
+            <motion.div
+              key="content"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+              className="flex flex-col items-center"
+            >
+              {/* Parchment Letter Card */}
+              <div className="w-full max-w-2xl mx-auto">
+                <ParchmentCard className="text-center">
+                  {/* Golden Crown Icon */}
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ delay: 0.2, type: 'spring' }}
+                    className="flex justify-center mb-3"
+                  >
+                    <Crown className="w-7 h-7 text-amber-500 fill-amber-300/70 drop-shadow-[0_2px_6px_rgba(217,119,6,0.25)]" />
+                  </motion.div>
 
-          {/* Subtext */}
-          <motion.div
-            className="space-y-4 mb-12"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 1 }}
-          >
-            <p className="font-serif text-lg md:text-xl lg:text-2xl text-foreground leading-relaxed">
-              See bro, your wish is granted no more fights ab seh kn hoga promise 
-            </p>
-            <p className="font-serif text-lg md:text-xl lg:text-2xl text-foreground leading-relaxed">
-              Mari mistake che I was not there for u sorry broo.
-            </p>
-            <p className="font-serif text-lg md:text-xl lg:text-2xl text-foreground leading-relaxed italic">
-              Your wish is my command — always.
-            </p>
-            <p className="font-serif text-lg md:text-xl lg:text-2xl text-primary font-semibold mt-6">
-              My favourite person. My fairytale.
-            </p>
-            <p className="font-serif text-base md:text-lg text-foreground/90 leading-relaxed mt-4">
-              More important than my anger, my upset, or anything else — it is u broo <span className="text-primary font-semibold">you</span> for me.
-            </p>
-            <p className="font-serif text-base md:text-lg text-foreground/80 leading-relaxed">
-              Let's forget everything and every fuckups done by me. Pls mane maaf kari deh 
-            </p>
-            <p className="font-serif text-lg md:text-xl text-foreground leading-relaxed mt-6">
-              Have tari wish bol tune bola tha tu mujhe wish bolegi and uk i will be fulfilling it.
-            </p>
-            <p className="font-serif text-base md:text-lg text-muted-foreground italic">
-              One message from you… And your wish will reach me.
-            </p>
-          </motion.div>
+                  {/* Heading */}
+                  <h2 className="font-script text-4xl sm:text-5xl md:text-6xl text-[#6e2d5c] mb-7 leading-tight">
+                    Happy Birthday, My Bestfriend! ✨
+                  </h2>
 
-          {/* Decorative divider */}
-          <motion.div
-            className="flex items-center justify-center gap-4 mb-10"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.8, duration: 0.5 }}
-          >
-            <div className="h-px w-16 bg-gradient-to-r from-transparent to-primary" />
-            <span className="text-2xl">🎂</span>
-            <div className="h-px w-16 bg-gradient-to-l from-transparent to-primary" />
-          </motion.div>
+                  {/* Heartfelt Best-Friend Letter */}
+                  <div className="space-y-3 text-center max-w-xl mx-auto font-serif text-lg sm:text-xl text-foreground/90 leading-relaxed">
+                    <p>Brooo happy 20th birthdayyyy broooo</p>
+                    <p>badhaaa fuck upsss mate really sorryyyy from past so many year</p>
+                    <p>i shall be grateful for having u brooo and be a bit more mature and understand thing</p>
+                    <p>
+                      plssss pearlllllllllllllll tane jeh pan jotu hoi msg lakh i will try to full fill it anything any promise or things i need to improve except one 😂 that is i won&apos;t stop asking/telling u abt kmap kaam kar dunga ki tu irritate na ho jaye
+                    </p>
+                    <p>
+                      a very happyyyyy birthdayyyyyy pearllllllllllll fairytaleeeeeeeee 🧚🧚just be like how u are always
+                    </p>
+                    <p>skipping rope aapu ke height matee 😂😂</p>
+                    <p>jk.......</p>
+                    <p>sorryyyyy for everything and thank youuuu to stay with me handling me</p>
 
-          {/* Wish Form */}
-          <WishForm />
-        </div>
+                    <div className="pt-4 space-y-2">
+                      <p className="font-semibold text-[#6e2d5c]">
+                        happyyyyyy 20th bdayyyyyyyyyy pearllllllllllllluuuuuuuu😂😂😂😂
+                      </p>
+                      <p>just like fairytale sab problem nikal ti reh tu meri life seh</p>
+                    </div>
+                  </div>
+                </ParchmentCard>
+              </div>
 
-        {/* Photo Gallery */}
-        <PhotoGallery />
+              {/* Polaroid Memories Wall */}
+              <PhotoGallery />
 
-        {/* Footer sparkle */}
-        <motion.div
-          className="mt-16 mb-8"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2 }}
-        >
-          <p className="font-serif text-sm text-foreground/60 glass-magical px-4 py-2 rounded-full">
-            Made with 💖 for you
-          </p>
-        </motion.div>
+              {/* Send a Wish Parchment Card */}
+              <WishForm />
+
+              {/* Twilight Finale */}
+              <motion.footer
+                className="mt-24 mb-16 text-center max-w-lg mx-auto"
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+              >
+                <h3 className="font-script text-5xl sm:text-6xl text-amber-100 drop-shadow-[0_2px_18px_rgba(255,215,170,0.4)] mb-3">
+                  Besties forever ✨
+                </h3>
+                <p className="font-serif text-base sm:text-lg text-amber-100/80 leading-relaxed mb-4">
+                  Thank you for being in my life. Happy Birthday once again, my bestfriend!
+                </p>
+                <div className="flex items-center justify-center gap-3 text-amber-200/70">
+                  <span className="h-px w-12 bg-amber-200/35" />
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span className="h-px w-12 bg-amber-200/35" />
+                </div>
+              </motion.footer>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </main>
   );

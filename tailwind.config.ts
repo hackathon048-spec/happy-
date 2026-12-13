@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         script: ['"Great Vibes"', 'cursive'],
         serif: ['"Cormorant Garamond"', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",

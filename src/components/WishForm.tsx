@@ -1,23 +1,27 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Textarea } from '@/components/ui/textarea';
-import { Button } from '@/components/ui/button';
+import ParchmentCard from './ParchmentCard';
 import WishGrantedPopup from './WishGrantedPopup';
 
-// ============================================
-// Formspree Configuration
-// ============================================
-// 1. Go to https://formspree.io/
-// 2. Create a New Form
-// 3. Copy the "Form Endpoint" URL (e.g., https://formspree.io/f/xvbdpqoz)
-// 4. Paste it below:
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xzznokny';
-// ============================================
+
+const WISH_IDEAS = [
+  'Treat me to food 🍕',
+  'A surprise gift 🎁',
+  'Long drive & chill 🚗',
+  'No more fights ever 🤝',
+  'Always be you ✨',
+];
 
 const WishForm = () => {
   const [wish, setWish] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
+
+  const handleIdeaClick = (idea: string) => {
+    setWish((prev) => (prev.trim() ? `${prev.trim()} • ${idea}` : idea));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,13 +34,12 @@ const WishForm = () => {
       const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           message: wish,
-          // You can add more fields here if needed
           _subject: 'New Birthday Wish! 🎂',
-        })
+        }),
       });
 
       if (response.ok) {
@@ -44,8 +47,6 @@ const WishForm = () => {
         setWish('');
       } else {
         console.error('Formspree submission failed');
-        // Optional: Show error state, but for magic feel we might just show popup or nothing
-        // For now, let's still show the popup to keep the user happy 
         setShowPopup(true);
         setWish('');
       }
@@ -60,57 +61,59 @@ const WishForm = () => {
 
   return (
     <>
-      <motion.form
-        onSubmit={handleSubmit}
-        className="w-full max-w-xl mx-auto space-y-6"
+      <motion.section
+        className="w-full max-w-2xl mx-auto mt-20"
         initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2, duration: 0.8 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.7 }}
       >
-        <div className="relative">
-          <Textarea
-            value={wish}
-            onChange={(e) => setWish(e.target.value)}
-            placeholder="Type your birthday wish here…"
-            className="min-h-[150px] text-lg font-serif resize-none bg-background/80 border-primary/30 focus:border-primary focus:ring-primary/30 placeholder:text-muted-foreground/60 rounded-2xl p-6"
-          />
-          <div className="absolute -top-2 -right-2 w-6 h-6 animate-twinkle">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"
-                fill="hsl(45, 100%, 75%)"
-              />
-            </svg>
-          </div>
-        </div>
+        <ParchmentCard className="text-center">
+          <h3 className="font-script text-4xl sm:text-5xl text-[#6e2d5c] mb-1">
+            Send a Wish ✨
+          </h3>
+          <p className="font-serif text-base sm:text-lg text-foreground/75 mb-6">
+            One message from you… and your wish will reach me
+          </p>
 
-        <motion.div
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-        >
-          <Button
-            type="submit"
-            disabled={isSubmitting || !wish.trim()}
-            variant="magical"
-            size="lg"
-            className="w-full text-xl py-6 rounded-2xl"
-          >
-            {isSubmitting ? (
-              <span className="flex items-center gap-2">
-                <motion.span
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <Textarea
+              value={wish}
+              onChange={(e) => setWish(e.target.value)}
+              placeholder="Write your wish here…"
+              className="min-h-[130px] text-lg font-serif resize-none bg-white/80 border-amber-700/20 focus:border-[#8c4a8d] focus:ring-2 focus:ring-[#8c4a8d]/20 placeholder:text-muted-foreground/60 rounded-xl p-4 shadow-inner"
+            />
+
+            {/* Wish idea pills */}
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {WISH_IDEAS.map((idea) => (
+                <button
+                  key={idea}
+                  type="button"
+                  onClick={() => handleIdeaClick(idea)}
+                  className="px-3.5 py-1.5 rounded-full text-xs font-sans font-medium bg-white/75 hover:bg-rose-light/40 text-foreground/80 border border-amber-800/15 shadow-sm transition-all duration-200 hover:-translate-y-0.5"
                 >
-                  ✨
-                </motion.span>
-                Granting...
-              </span>
-            ) : (
-              'Grant My Wish 🎁'
-            )}
-          </Button>
-        </motion.div>
-      </motion.form>
+                  + {idea}
+                </button>
+              ))}
+            </div>
+
+            <motion.button
+              type="submit"
+              disabled={isSubmitting || !wish.trim()}
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
+              className="inline-flex items-center justify-center px-10 py-3.5 rounded-full font-sans text-sm sm:text-base font-semibold text-white shadow-[0_10px_25px_-6px_rgba(110,45,92,0.6)] transition-all disabled:opacity-55 disabled:cursor-not-allowed cursor-pointer"
+              style={{
+                background:
+                  'linear-gradient(135deg, #9d5394 0%, #7a3b7d 50%, #642c6b 100%)',
+              }}
+            >
+              {isSubmitting ? 'Sending your wish… ✨' : 'Send Wish ✨'}
+            </motion.button>
+          </form>
+        </ParchmentCard>
+      </motion.section>
 
       <WishGrantedPopup isOpen={showPopup} onClose={() => setShowPopup(false)} />
     </>
